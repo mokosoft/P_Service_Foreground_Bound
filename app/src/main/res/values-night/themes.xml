@@ -1,0 +1,8 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.P_ServiceCountDown" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Iconos claros en la barra de estado: el fondo (colorSurface) es oscuro -->
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

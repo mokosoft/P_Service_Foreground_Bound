@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Cronómetro con Service</string>
+
+    <!-- Pantalla -->
+    <string name="titulo">Cuenta regresiva</string>
+    <string name="subtitulo">El conteo lo lleva un Service en primer plano: sigue aunque cierres la app</string>
+    <string name="hint_segundos">Segundos iniciales</string>
+    <string name="ayuda_segundos">Número entero mayor que 0</string>
+    <string name="estado_detenido">Detenido</string>
+    <string name="estado_corriendo">Contando…</string>
+    <string name="estado_pausado">En pausa</string>
+    <string name="btn_iniciar">Iniciar</string>
+    <string name="btn_pausar">Pausar</string>
+    <string name="btn_reanudar">Reanudar</string>
+    <string name="btn_reiniciar">Reiniciar</string>
+
+    <!-- Validación del valor inicial -->
+    <string name="error_vacio">Escribe la cantidad de segundos</string>
+    <string name="error_numero">El valor no es un número entero</string>
+    <string name="error_positivo">El valor debe ser positivo (mayor que 0)</string>
+
+    <!-- Avisos y notificaciones -->
+    <string name="conteo_terminado">¡Conteo terminado!</string>
+    <string name="permiso_denegado">Sin permiso de notificaciones: el aviso solo se verá dentro de la app</string>
+    <string name="canal_conteo_nombre">Conteo en curso</string>
+    <string name="canal_conteo_descripcion">Tiempo restante del cronómetro mientras cuenta</string>
+    <string name="canal_fin_nombre">Fin del conteo</string>
+    <string name="canal_fin_descripcion">Aviso cuando el cronómetro llega a cero</string>
+    <string name="notif_corriendo">Cronómetro en marcha</string>
+    <string name="notif_pausado">Cronómetro en pausa</string>
+    <string name="notif_restante">Restan %1$s</string>
+    <string name="notif_fin_texto">El tiempo programado llegó a 00:00</string>
+    <string name="servicio_descripcion">Lleva la cuenta regresiva y avisa al terminar</string>
+</resources>

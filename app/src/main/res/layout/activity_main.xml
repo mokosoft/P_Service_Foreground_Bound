@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pantalla del cronómetro. Solo roles del tema (?attr/...): ningún color fijo, así se
+     adapta al modo oscuro y a Material You. Cada sección tiene su método configurarX()
+     en MainActivity. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:fillViewport="true"
+    tools:context=".MainActivity">
+
+    <!-- Contenedor vertical: apila las cuatro secciones centradas -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <!-- =========================================================
+             1. ENCABEZADO
+             ========================================================= -->
+        <!-- Título: escala tipográfica Headline Small en el color primario -->
+        <TextView
+            android:id="@+id/tvTitulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/titulo"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall"
+            android:textColor="?attr/colorPrimary" />
+
+        <!-- Subtítulo: Body Medium con menor énfasis (colorOnSurfaceVariant) -->
+        <TextView
+            android:id="@+id/tvSubtitulo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:text="@string/subtitulo"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
+        <!-- =========================================================
+             2. VALOR INICIAL (TEXTNUMBER)
+             ========================================================= -->
+        <!-- TextInputLayout: etiqueta flotante, icono, ayuda, contador y error.
+             Sin style= usa el del tema (textInputStyle = OutlinedBox). -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilSegundos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/hint_segundos"
+            app:counterEnabled="true"
+            app:counterMaxLength="5"
+            app:helperText="@string/ayuda_segundos"
+            app:startIconContentDescription="@string/hint_segundos"
+            app:startIconDrawable="@drawable/ic_timer">
+
+            <!-- TextNumber: inputType="number" solo acepta dígitos (sin signo "-" ni punto);
+                 maxLength="5" limita a 99999 segundos -->
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etSegundos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionDone"
+                android:inputType="number"
+                android:maxLength="5" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <!-- =========================================================
+             3. CRONÓMETRO EN PANTALLA
+             ========================================================= -->
+        <!-- Tarjeta Filled de Material 3: estilo del tema materialCardViewFilledStyle -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardCronometro"
+            style="?attr/materialCardViewFilledStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <!-- FrameLayout: superpone el anillo de progreso y el tiempo -->
+                <FrameLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <!-- Anillo de progreso determinado: se vacía conforme avanza el conteo -->
+                    <com.google.android.material.progressindicator.CircularProgressIndicator
+                        android:id="@+id/progresoConteo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        app:indicatorSize="220dp"
+                        app:trackCornerRadius="6dp"
+                        app:trackThickness="12dp" />
+
+                    <!-- Tiempo restante: Display Medium con dígitos de ancho fijo (tnum) -->
+                    <TextView
+                        android:id="@+id/tvTiempo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:fontFeatureSettings="tnum"
+                        android:textAppearance="?attr/textAppearanceDisplayMedium"
+                        android:textColor="?attr/colorOnSurface"
+                        tools:text="00:30" />
+                </FrameLayout>
+
+                <!-- Estado: Detenido / Contando… / En pausa -->
+                <TextView
+                    android:id="@+id/tvEstado"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    tools:text="@string/estado_detenido" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- =========================================================
+             4. BOTONES DE CONTROL
+             ========================================================= -->
+        <!-- Fila horizontal: layout_weight="1" reparte el ancho por igual -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal">
+
+            <!-- Sin style=: el tema lo convierte en MaterialButton Filled (acción principal) -->
+            <Button
+                android:id="@+id/btnIniciarPausar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:text="@string/btn_iniciar"
+                app:icon="@drawable/ic_play_arrow" />
+
+            <!-- TonalButton: menor énfasis, usa colorSecondaryContainer -->
+            <Button
+                android:id="@+id/btnReiniciar"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/btn_reiniciar"
+                app:icon="@drawable/ic_replay" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
